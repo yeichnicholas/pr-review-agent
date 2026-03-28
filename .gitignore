@@ -1,0 +1,22 @@
+# Env files — never commit real secrets
+.env
+.env.staging
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Test / lint artifacts
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Output files
+review_output.json

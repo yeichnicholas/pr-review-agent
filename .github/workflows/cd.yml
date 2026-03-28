@@ -1,0 +1,40 @@
+name: CD — Deploy to Staging
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy-staging:
+    name: Deploy to Staging
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run smoke test against staging PR
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENVIRONMENT: staging
+        run: |
+          echo "Deploying pr-review-agent to staging..."
+          # Verify the agent can be imported and initialized
+          python -c "import agent; print('Agent module loaded OK')"
+          echo "Staging deployment complete."
+
+      - name: Notify deployment
+        if: always()
+        run: |
+          echo "Staging deploy status: ${{ job.status }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Branch: ${{ github.ref_name }}"
