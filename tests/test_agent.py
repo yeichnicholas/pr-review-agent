@@ -1,7 +1,8 @@
 """Unit tests for pr-review-agent."""
 
 import pytest
-from agent import parse_pr_url, format_comment
+
+from agent import format_comment, parse_pr_url
 
 
 class TestParsePrUrl:
@@ -18,7 +19,7 @@ class TestParsePrUrl:
         assert number == 1
 
     def test_http_url(self):
-        owner, repo, number = parse_pr_url("http://github.com/owner/repo/pull/99")
+        _owner, _repo, number = parse_pr_url("http://github.com/owner/repo/pull/99")
         assert number == 99
 
     def test_invalid_url_raises(self):

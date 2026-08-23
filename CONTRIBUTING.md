@@ -11,7 +11,7 @@ Thanks for contributing! This guide covers the workflow for making changes.
 ## Local setup
 
 ```bash
-git clone https://github.com/<org>/pr-review-agent.git
+git clone https://github.com/yeichnicholas/pr-review-agent.git
 cd pr-review-agent
 pip install -r requirements.txt
 cp .env.example .env
@@ -44,20 +44,3 @@ ruff check .
 - [ ] `ruff check .` passes
 - [ ] `pytest tests/` passes
 - [ ] PR description explains the *why*, not just the *what*
-
-## Branch protection
-
-`main` is protected:
-- At least one approval required before merge
-- CI (lint + tests) must pass
-- Direct pushes to `main` are blocked
-
-## Environment separation
-
-| Env | Purpose |
-|-----|---------|
-| local | Development on your machine — use `.env` |
-| staging | Auto-deployed from `main` — mirrors production config |
-| production | Manual promotion from staging |
-
-See `.env.example` (local) and `.env.staging.example` (staging) for required variables.

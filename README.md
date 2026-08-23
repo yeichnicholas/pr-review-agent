@@ -1,4 +1,7 @@
-# PR Review Agent — Proof of Concept
+# PR Review Agent
+
+[![CI](https://github.com/yeichnicholas/pr-review-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/yeichnicholas/pr-review-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A working AI agent that reviews GitHub Pull Requests end-to-end.
 
@@ -49,6 +52,14 @@ cp .env.example .env
 # Fill in .env with your keys
 ```
 
+## Testing
+
+```bash
+pip install -r requirements.txt pytest ruff
+pytest tests/ -v
+ruff check .
+```
+
 ## What tools it uses
 
 | Tool | Purpose |
@@ -83,4 +94,7 @@ agent.py
 - Add auto-approve for trivial PRs (docs-only, version bumps)
 - Add webhook server to trigger on new PR events automatically
 - Add support for batching multiple PRs (backlog mode)
-- Integrate with Paperclip task tracking for audit trail
+
+## License
+
+MIT — see [LICENSE](LICENSE).

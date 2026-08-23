@@ -18,10 +18,11 @@ Environment variables:
     GITHUB_TOKEN        — GitHub personal access token (with repo read + PR write)
 """
 
+import json
 import os
 import re
 import sys
-import json
+
 import requests
 from dotenv import load_dotenv
 

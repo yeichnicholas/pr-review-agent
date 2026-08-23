@@ -6,13 +6,19 @@ If ANTHROPIC_API_KEY is set, uses live Claude. Otherwise runs in demo mode
 with a simulated review so you can see the full pipeline output.
 """
 
+import json
 import os
 import sys
-import json
 
 # Add agent module to path
 sys.path.insert(0, os.path.dirname(__file__))
-from agent import parse_pr_url, fetch_pr_metadata, fetch_pr_diff, fetch_pr_files, format_comment
+from agent import (
+    fetch_pr_diff,
+    fetch_pr_files,
+    fetch_pr_metadata,
+    format_comment,
+    parse_pr_url,
+)
 
 DEMO_PR_URL = "https://github.com/anthropics/anthropic-sdk-python/pull/1050"
 
@@ -67,7 +73,7 @@ def run_demo(pr_url: str = DEMO_PR_URL):
         print(f"      Author  : {meta['user']['login']}")
         print(f"      Branch  : {meta['head']['ref']} → {meta['base']['ref']}")
         print(f"      State   : {meta['state']}")
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - demo intentionally degrades gracefully on any fetch failure
         print(f"      [warn] Could not fetch metadata: {e}")
         meta = {"title": "(unavailable)", "user": {"login": "unknown"},
                 "head": {"ref": "feature"}, "base": {"ref": "main"}, "state": "open"}
@@ -77,7 +83,7 @@ def run_demo(pr_url: str = DEMO_PR_URL):
     try:
         diff = fetch_pr_diff(owner, repo, pr_number)
         print(f"      Diff size: {len(diff):,} chars")
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - demo intentionally degrades gracefully on any fetch failure
         print(f"      [warn] Could not fetch diff: {e}")
         diff = "--- unavailable ---"
 
@@ -89,7 +95,7 @@ def run_demo(pr_url: str = DEMO_PR_URL):
             print(f"      {f['status']:8} {f['filename']}  (+{f['additions']}/-{f['deletions']})")
         if len(files) > 5:
             print(f"      ... and {len(files)-5} more files")
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - demo intentionally degrades gracefully on any fetch failure
         print(f"      [warn] Could not fetch files: {e}")
         files = []
 
@@ -123,7 +129,7 @@ def run_demo(pr_url: str = DEMO_PR_URL):
 
     with open("demo_output.json", "w") as f:
         json.dump(output, f, indent=2)
-    print(f"Full output saved to: demo_output.json")
+    print("Full output saved to: demo_output.json")
     print("\nTo run with live Claude + auto-post to GitHub:")
     print(f"  ANTHROPIC_API_KEY=sk-ant-... GITHUB_TOKEN=ghp_... python agent.py {pr_url}")
     print()
