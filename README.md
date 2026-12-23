@@ -1,3 +1,5 @@
+![PR review agent · A second look at code changes](./cover.svg)
+
 # PR Review Agent
 
 [![CI](https://github.com/yeichnicholas/pr-review-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/yeichnicholas/pr-review-agent/actions/workflows/ci.yml)
